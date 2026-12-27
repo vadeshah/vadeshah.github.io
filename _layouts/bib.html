@@ -37,6 +37,10 @@
             <a href="{{ entry.google_scholar_id }}" title="View on Google Scholar" target="_blank">
               {{ entry.title }}
             </a>
+          {% elsif entry.arxiv %}
+            <a href="https://arxiv.org/abs/{{ entry.arxiv }}" title="View on arXiv" target="_blank">
+              {{ entry.title }}
+            </a>
           {% else %}
             {{ entry.title }}
           {% endif %}
@@ -150,9 +154,6 @@
           <div class="links">
           {%- if entry.abstract %}
             <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
-          {%- endif %}
-          {%- if entry.arxiv %}
-            <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
           {%- endif %}
           {%- if entry.bibtex_show %}
             <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
